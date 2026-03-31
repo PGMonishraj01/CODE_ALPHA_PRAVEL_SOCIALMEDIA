@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pravel - Login</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="auth-page">
+  <div class="auth-container">
+    <div class="auth-shell">
+      <section class="brand-panel glass-panel">
+        <div>
+          <p class="eyebrow">Mini social platform</p>
+          <h1>Share your spark, not someone else's template.</h1>
+          <p>Pravel is a social space for vivid profiles, scroll-stopping reels, fast messaging, and live community energy. It keeps the familiar social features people expect, but the atmosphere is moodier, bolder, and more editorial than a clone app.</p>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-pill">
+            <strong>Feed + Reels</strong>
+            <p class="tiny-note">Photos and short-form video posts in one flow.</p>
+          </div>
+          <div class="feature-pill">
+            <strong>Messages</strong>
+            <p class="tiny-note">Private conversations with a lightweight inbox.</p>
+          </div>
+          <div class="feature-pill">
+            <strong>Profiles</strong>
+            <p class="tiny-note">Follow counts, posts, media grids, and bios.</p>
+          </div>
+          <div class="feature-pill">
+            <strong>Activity</strong>
+            <p class="tiny-note">Likes, comments, follows, and message alerts.</p>
+          </div>
+        </div>
+      </section>
+
+      <div>
+        <section class="auth-card" id="loginPanel">
+          <div class="auth-card-header">
+            <div class="logo"><img src="./images/logo.png" alt="Logo" class="nav-logo-img"> Pravel</div>
+            <h2>Welcome back</h2>
+            <p>Step into your orbit and keep the conversation moving.</p>
+          </div>
+          <form id="loginForm">
+            <div class="form-group">
+              <input type="text" id="loginIdentifier" required inputmode="text" autocomplete="username" spellcheck="false" placeholder="Username or email">
+            </div>
+            <div class="form-group">
+              <div class="password-field">
+                <input type="password" id="loginPassword" required placeholder="Password">
+                <button type="button" class="password-toggle" onclick="togglePassword('loginPassword', this)">Show</button>
+              </div>
+              <div class="field-helper-row">
+                <a href="#" id="showForgot">Forgot password?</a>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">Log In</button>
+          </form>
+          <div class="auth-switch">
+            <a href="#" id="showRegister">Create account</a>
+          </div>
+        </section>
+
+        <section class="auth-card hidden" id="registerPanel">
+          <div class="auth-card-header">
+            <div class="logo"><img src="./images/logo.png" alt="Logo" class="nav-logo-img"> Pravel</div>
+            <h2>Create your account</h2>
+            <p>Start posting photos, reels, and messages in a space that feels fresh.</p>
+          </div>
+          <form id="registerForm">
+            <div class="form-group">
+              <input type="email" id="regEmail" required placeholder="Email">
+            </div>
+            <div class="form-group">
+              <input type="text" id="regUsername" required placeholder="Username">
+            </div>
+            <div class="form-group">
+              <div class="password-field">
+                <input type="password" id="regPassword" required placeholder="Password">
+                <button type="button" class="password-toggle" onclick="togglePassword('regPassword', this)">Show</button>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">Sign Up</button>
+          </form>
+          <div class="auth-switch">
+            <a href="#" id="showLogin">Back to login</a>
+          </div>
+        </section>
+
+        <section class="auth-card hidden" id="forgotPanel">
+          <div class="auth-card-header">
+            <div class="logo"><img src="./images/logo.png" alt="Logo" class="nav-logo-img"> Pravel</div>
+            <h2>Reset your password</h2>
+            <p>Use your email and set a new password to get back in.</p>
+          </div>
+          <form id="forgotForm">
+            <div class="form-group">
+              <input type="email" id="forgotEmail" required placeholder="Email">
+            </div>
+            <div class="form-group">
+              <div class="password-field">
+                <input type="password" id="newPassword" required placeholder="New password">
+                <button type="button" class="password-toggle" onclick="togglePassword('newPassword', this)">Show</button>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">Reset Password</button>
+          </form>
+          <div class="auth-switch">
+            <a href="#" id="backToLogin">Back to login</a>
+            <a href="#" id="backToLoginCreate">Create account</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/common.js"></script>
+  <script src="./js/auth.js"></script>
+  <script>
+    const registerShortcut = document.getElementById('backToLoginCreate');
+    if (registerShortcut) {
+      registerShortcut.addEventListener('click', (event) => {
+        event.preventDefault();
+        document.getElementById('forgotPanel').classList.add('hidden');
+        document.getElementById('registerPanel').classList.remove('hidden');
+      });
+    }
+  </script>
+</body>
+</html>

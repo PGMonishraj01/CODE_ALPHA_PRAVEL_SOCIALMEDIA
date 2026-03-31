@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pravel - Messages</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <nav class="sidebar-nav">
+    <div class="logo"><img src="./images/logo.png" alt="Logo" class="nav-logo-img"> Pravel</div>
+    <div class="nav-links">
+      <a href="feed.html" class="nav-item"><i class="fa-solid fa-house"></i> <span>Home</span></a>
+      <a href="search.html" class="nav-item"><i class="fa-solid fa-magnifying-glass"></i> <span>Search</span></a>
+      <a href="explore.html" class="nav-item"><i class="fa-regular fa-compass"></i> <span>Explore</span></a>
+      <a href="reels.html" class="nav-item"><i class="fa-solid fa-clapperboard"></i> <span>Reels</span></a>
+      <a href="messages.html" class="nav-item active"><i class="fa-brands fa-facebook-messenger"></i> <span>Messages</span></a>
+      <a href="notifications.html" class="nav-item"><i class="fa-regular fa-heart"></i> <span>Alerts</span></a>
+      <a href="#" class="nav-item" id="createPostBtn"><i class="fa-regular fa-square-plus"></i> <span>Create</span></a>
+      <a href="profile.html" class="nav-item"><i class="fa-regular fa-user"></i> <span>Profile</span></a>
+      <a href="#" class="nav-item" id="settingsBtn"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+    </div>
+  </nav>
+
+  <div class="main-wrapper">
+    <div class="messages-layout">
+      <!-- Left Column: Conversations List -->
+      <aside class="messages-sidebar">
+        <div class="sidebar-header">
+          <div class="current-user-info">
+            <span id="currentUserDisplay" class="username-display">Chats</span>
+          </div>
+          <button id="newChatBtn" class="icon-btn" title="New Message">
+            <i class="fa-regular fa-pen-to-square"></i>
+          </button>
+        </div>
+
+        <!-- New Chat search panel (hidden by default) -->
+        <div id="composerPanel" class="composer-panel hidden">
+          <div class="search-input-wrapper">
+            <input id="newChatInput" type="text" placeholder="Search users...">
+            <button id="startChatBtn" class="post-btn" type="button">Go</button>
+          </div>
+          <div id="peopleList" class="people-list mini-list"></div>
+        </div>
+
+        <div id="conversationList" class="conversation-list"></div>
+      </aside>
+
+      <!-- Right Column: Active Thread -->
+      <section class="messages-thread">
+        <div id="threadHeader" class="thread-header hidden">
+          <img id="headerAvatar" src="" class="avatar small-avatar" alt="">
+          <h2 id="messageHeading">Conversation</h2>
+        </div>
+        
+        <div id="messageThread" class="message-thread">
+          <div class="empty-state">
+            <div class="empty-icon"><i class="fa-brands fa-facebook-messenger"></i></div>
+            <h3>Your Messages</h3>
+            <p>Send private photos and messages to a friend.</p>
+          </div>
+        </div>
+
+        <form id="messageForm" class="message-form hidden">
+          <div class="input-container">
+            <button type="button" class="action-btn"><i class="fa-regular fa-face-smile"></i></button>
+            <input id="messageInput" type="text" placeholder="Message..." required autocomplete="off">
+            <button class="post-btn" type="submit">Send</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/common.js"></script>
+  <script src="./js/messages.js"></script>
+</body>
+</html>

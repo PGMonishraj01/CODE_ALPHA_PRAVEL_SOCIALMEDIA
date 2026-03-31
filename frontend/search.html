@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pravel - Search</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <nav class="sidebar-nav">
+    <div class="logo"><img src="./images/logo.png" alt="Logo" class="nav-logo-img"> Pravel</div>
+    <div class="nav-links">
+      <a href="feed.html" class="nav-item"><i class="fa-solid fa-house"></i> <span>Home</span></a>
+      <a href="search.html" class="nav-item active"><i class="fa-solid fa-magnifying-glass"></i> <span>Search</span></a>
+      <a href="explore.html" class="nav-item"><i class="fa-regular fa-compass"></i> <span>Explore</span></a>
+      <a href="reels.html" class="nav-item"><i class="fa-solid fa-clapperboard"></i> <span>Reels</span></a>
+      <a href="messages.html" class="nav-item"><i class="fa-brands fa-facebook-messenger"></i> <span>Messages</span></a>
+      <a href="notifications.html" class="nav-item"><i class="fa-regular fa-heart"></i> <span>Alerts</span></a>
+      <a href="#" class="nav-item" id="createPostBtn"><i class="fa-regular fa-square-plus"></i> <span>Create</span></a>
+      <a href="profile.html" class="nav-item"><i class="fa-regular fa-user"></i> <span>Profile</span></a>
+      <a href="#" class="nav-item" id="settingsBtn"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+    </div>
+  </nav>
+
+  <div class="main-wrapper">
+    <div class="search-page">
+      <section class="hero-panel compact">
+        <div>
+          <p class="eyebrow">Find people</p>
+          <h1>Search creators, friends, and future collaborators.</h1>
+        </div>
+      </section>
+
+      <div class="search-input-wrapper">
+        <input type="text" id="searchInput" placeholder="Search for users...">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+
+      <div id="searchResults" class="search-results">
+        <p class="tiny-note">Type a username to start searching.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/common.js"></script>
+  <script src="./js/search.js"></script>
+</body>
+</html>

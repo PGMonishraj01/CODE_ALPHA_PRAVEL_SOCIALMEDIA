@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pravel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <nav class="sidebar-nav">
+    <div class="logo"><img src="./images/logo.png" alt="Logo" class="nav-logo-img"> Pravel</div>
+    <div class="nav-links">
+      <a href="feed.html" class="nav-item active"><i class="fa-solid fa-house"></i> <span>Home</span></a>
+      <a href="search.html" class="nav-item"><i class="fa-solid fa-magnifying-glass"></i> <span>Search</span></a>
+      <a href="explore.html" class="nav-item"><i class="fa-regular fa-compass"></i> <span>Explore</span></a>
+      <a href="reels.html" class="nav-item"><i class="fa-solid fa-clapperboard"></i> <span>Reels</span></a>
+      <a href="messages.html" class="nav-item"><i class="fa-brands fa-facebook-messenger"></i> <span>Messages</span></a>
+      <a href="notifications.html" class="nav-item"><i class="fa-regular fa-heart"></i> <span>Alerts</span></a>
+      <a href="#" class="nav-item" id="createPostBtn"><i class="fa-regular fa-square-plus"></i> <span>Create</span></a>
+      <a href="profile.html" class="nav-item"><i class="fa-regular fa-user"></i> <span>Profile</span></a>
+      <a href="#" class="nav-item" id="settingsBtn"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+    </div>
+  </nav>
+
+  <div class="main-wrapper">
+    <div class="feed-layout">
+      <div class="main-feed-col">
+        <section class="hero-panel">
+          <div>
+            <h1>Daily, reels, and real conversations in one place.</h1>
+          </div>
+          <button class="ghost-action" id="createPostBtnSecondary" type="button" onclick="document.getElementById('createPostBtn').click()">Create</button>
+        </section>
+
+        <div id="dailyContainer" class="stories-container"></div>
+        <div id="feedContainer"></div>
+      </div>
+
+      <aside class="right-sidebar-col">
+        <section class="side-card current-user-card">
+          <div class="current-user-head">
+            <img src="https://ui-avatars.com/api/?name=User" alt="avatar" class="avatar large-avatar" id="currentUserAvatar">
+            <div>
+              <div class="current-user-name" id="currentUsername">user_name</div>
+              <div class="current-user-bio" id="currentUserBio">User</div>
+            </div>
+          </div>
+          <p class="tiny-note">Your next post can be a photo drop or a full reel. Make it yours.</p>
+        </section>
+
+        <section class="side-card">
+          <div class="section-title-row">
+            <span class="section-title">Suggested voices</span>
+          </div>
+          <div id="suggestedUsers"></div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/common.js"></script>
+  <script src="./js/feed.js"></script>
+</body>
+</html>

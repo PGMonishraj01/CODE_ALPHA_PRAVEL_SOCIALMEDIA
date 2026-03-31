@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pravel - Profile</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <nav class="sidebar-nav">
+    <div class="logo"><img src="./images/logo.png" alt="Logo" class="nav-logo-img"> Pravel</div>
+    <div class="nav-links">
+      <a href="feed.html" class="nav-item"><i class="fa-solid fa-house"></i> <span>Home</span></a>
+      <a href="search.html" class="nav-item"><i class="fa-solid fa-magnifying-glass"></i> <span>Search</span></a>
+      <a href="explore.html" class="nav-item"><i class="fa-regular fa-compass"></i> <span>Explore</span></a>
+      <a href="reels.html" class="nav-item"><i class="fa-solid fa-clapperboard"></i> <span>Reels</span></a>
+      <a href="messages.html" class="nav-item"><i class="fa-brands fa-facebook-messenger"></i> <span>Messages</span></a>
+      <a href="notifications.html" class="nav-item"><i class="fa-regular fa-heart"></i> <span>Alerts</span></a>
+      <a href="#" class="nav-item" id="createPostBtn"><i class="fa-regular fa-square-plus"></i> <span>Create</span></a>
+      <a href="profile.html" class="nav-item active"><i class="fa-solid fa-user"></i> <span>Profile</span></a>
+      <a href="#" class="nav-item" id="settingsBtn"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+    </div>
+  </nav>
+
+  <div class="main-wrapper">
+    <div class="profile-wrapper" id="profileContainer">
+      <div class="profile-header">
+        <div class="profile-avatar-container" onclick="document.getElementById('profilePicInput').click()">
+          <img src="https://ui-avatars.com/api/?name=User" alt="Profile avatar" class="profile-avatar" id="profAvatar">
+          <div class="avatar-overlay">
+            <i class="fa-solid fa-camera"></i>
+          </div>
+          <input type="file" id="profilePicInput" accept="image/*" style="display: none;">
+        </div>
+
+        <div class="profile-info">
+          <div class="profile-title-row">
+            <h2 class="profile-username" id="profUsername">loading_user</h2>
+            <button id="followBtn" class="btn-primary inline-btn" type="button">Follow</button>
+            <button id="messageBtn" class="ghost-action" type="button">Message</button>
+          </div>
+
+          <div class="profile-stats">
+            <div class="stat-item"><span class="stat-value" id="profPostCount">0</span> posts</div>
+            <div class="stat-item"><span class="stat-value" id="profFollowers">0</span> followers</div>
+            <div class="stat-item"><span class="stat-value" id="profFollowing">0</span> following</div>
+          </div>
+
+          <div class="profile-bio">
+            <p class="section-title">Bio</p>
+            <p id="profBio">Welcome to my profile.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-tabs">
+        <div class="profile-tab active"><i class="fa-solid fa-border-all"></i> POSTS</div>
+        <div class="profile-tab"><i class="fa-solid fa-clapperboard"></i> REELS</div>
+      </div>
+
+      <div class="profile-grid" id="profPostsGrid"></div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal hidden" id="editProfileModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit Profile</h3>
+        <button type="button" class="close-btn" id="closeEditProfileModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="editProfileForm">
+        <div class="form-group">
+          <label for="editUsername">Username</label>
+          <input type="text" id="editUsername" class="modal-input" required>
+        </div>
+        <div class="form-group">
+          <label for="editBio">Bio</label>
+          <textarea id="editBio" class="modal-input modal-textarea" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Post Details Modal -->
+  <div class="modal hidden" id="postDetailsModal">
+    <div class="modal-wide-content post-details-layout">
+      <button type="button" class="close-btn corner-close" id="closePostDetailsModal"><i class="fa-solid fa-xmark"></i></button>
+      <div class="post-details-media" id="modalPostMedia">
+        <!-- Media (img or video) injected here -->
+      </div>
+      <div class="post-details-info">
+        <div class="post-details-header">
+          <div class="post-author-row">
+            <img src="" alt="" class="avatar" id="modalPostAvatar">
+            <span class="post-author-name" id="modalPostUsername"></span>
+          </div>
+        </div>
+        <div class="post-details-body">
+          <div class="post-description">
+            <strong id="modalPostDescUser"></strong> <span id="modalPostCaption"></span>
+          </div>
+          <div class="modal-comments-list" id="modalCommentsList">
+            <!-- Comments injected here -->
+          </div>
+        </div>
+        <div class="post-details-footer">
+          <div class="post-actions">
+            <div class="post-action-cluster">
+              <button class="action-btn" id="modalLikeBtn"><i class="fa-regular fa-heart"></i></button>
+              <button class="action-btn" id="modalCommentBtn"><i class="fa-regular fa-comment"></i></button>
+              <button class="action-btn" id="modalShareBtn"><i class="fa-regular fa-paper-plane"></i></button>
+            </div>
+          </div>
+          <div class="post-metrics">
+            <div class="likes-count clickable" id="modalShowLikers"><span id="modalLikeCount">0</span> likes</div>
+            <div class="post-time" id="modalPostTime"></div>
+          </div>
+          <form class="add-comment" id="modalCommentForm">
+            <input type="text" class="comment-input" placeholder="Add a comment..." required id="modalCommentInput">
+            <button type="submit" class="post-btn">Post</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Likers Modal -->
+  <div class="modal hidden" id="likersModal">
+    <div class="modal-content mini-modal">
+      <div class="modal-header">
+        <h3>Likes</h3>
+        <button type="button" class="close-btn" id="closeLikersModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="likers-list" id="likersList">
+        <!-- Likers injected here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/common.js"></script>
+  <script src="./js/profile.js"></script>
+</body>
+</html>
